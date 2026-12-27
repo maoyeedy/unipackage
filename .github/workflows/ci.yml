@@ -6,21 +6,32 @@ on:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        node: [24, 26]
     steps:
       - uses: actions/checkout@v7
       # Node stays: the tsc and vite bins are node scripts.
       - uses: actions/setup-node@v7
         with:
-          node-version: ${{ matrix.node }}
+          node-version: 24
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.5.0
       - run: bun install --frozen-lockfile
-      - run: bun run lint
+      - run: bun run check
+      - run: bun run build
+
+  # Build and typecheck on the newest Node in "engines" as well. Lint and test
+  # run under Bun and do not depend on the Node version, so they stay out of
+  # this leg.
+  node-26:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.5.0
+      - run: bun install --frozen-lockfile
       - run: bun run typecheck
-      - run: bun run test
       - run: bun run build
