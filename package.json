@@ -1,6 +1,6 @@
 {
   "name": "unipackage",
-  "version": "2.0.1-rc.1",
+  "version": "2.0.1",
   "description": "See what's inside a .unitypackage before you import it",
   "keywords": [
     "unity",

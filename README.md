@@ -6,11 +6,17 @@ See what's inside a `.unitypackage` before you import it.
 
 ## Start
 
-Open <https://maoyeedy.github.io/unipackage/> and drop your packages on it. They never leave your PC.
+**Web app:** <https://maoyeedy.github.io/unipackage/>. Nothing to install, and your files never leave your PC.
 
 It also compares two packages, searches all the open ones, and saves the files you want.
 
-Offline use, command line and details: [`docs/usage.md`](docs/usage.md).
+**Command line**, for scripts and CI:
+
+```sh
+npx unipackage inspect file.unitypackage
+```
+
+Offline use, all commands and details: [`docs/usage.md`](docs/usage.md).
 
 ## Development
 
