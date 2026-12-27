@@ -37,7 +37,7 @@ let workDir: string;
 let samplePath: string;
 
 beforeAll(async () => {
-  workDir = await mkdtemp(join(tmpdir(), "unpackage-cli-"));
+  workDir = await mkdtemp(join(tmpdir(), "unipackage-cli-"));
   samplePath = join(workDir, "sample.unitypackage");
   await writeFile(
     samplePath,
@@ -58,7 +58,7 @@ afterAll(async () => {
   await import("node:fs/promises").then((fs) => fs.rm(workDir, { recursive: true, force: true }));
 });
 
-describe("unpackage inspect", () => {
+describe("unipackage inspect", () => {
   test("prints a tree by default", async () => {
     const { io, captured } = capture();
     const code = await runCli(["inspect", samplePath], io);
@@ -99,7 +99,7 @@ describe("unpackage inspect", () => {
   });
 });
 
-describe("unpackage exit codes and text output", () => {
+describe("unipackage exit codes and text output", () => {
   test.each([
     ["inspect with two files", ["inspect", "SAMPLE", "other", "--json"]],
     ["extract with two files", ["extract", "SAMPLE", "wanted-out"]],
@@ -177,7 +177,7 @@ describe("unpackage exit codes and text output", () => {
   });
 });
 
-describe("unpackage general", () => {
+describe("unipackage general", () => {
   test("no command prints usage with exit 2", async () => {
     const { io, captured } = capture();
     const code = await runCli([], io);
@@ -190,6 +190,14 @@ describe("unpackage general", () => {
     const code = await runCli(["frobnicate"], io);
     expect(code).toBe(2);
     expect(captured.err.join("\n")).toContain("Unknown command: frobnicate");
+  });
+
+  test("--version and -v print only the version with exit 0", async () => {
+    for (const flag of ["--version", "-v"]) {
+      const { io, captured } = capture();
+      expect(await runCli([flag], io, "1.2.3")).toBe(0);
+      expect(captured.out).toEqual(["1.2.3"]);
+    }
   });
 
   test("help prints usage with exit 0", async () => {

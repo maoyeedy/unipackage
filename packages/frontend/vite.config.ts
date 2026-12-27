@@ -6,7 +6,7 @@ import { defineConfig, type Plugin } from "vite";
 /** The page ships Inter and Phosphor icons, so it ships their notices too. */
 function licences(): Plugin {
   return {
-    name: "unpackage-licences",
+    name: "unipackage-licences",
     generateBundle() {
       for (const path of ["./src/kit/fonts/INTER-LICENSE.txt", "./PHOSPHOR-LICENSE.txt"]) {
         const source = readFileSync(new URL(path, import.meta.url), "utf8");
@@ -19,7 +19,7 @@ function licences(): Plugin {
 /** Vite drops blocking="render" from the script it writes into the built page. */
 function renderBlocking(): Plugin {
   return {
-    name: "unpackage-render-blocking",
+    name: "unipackage-render-blocking",
     transformIndexHtml: {
       order: "post",
       handler: (html) =>

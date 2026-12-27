@@ -1,12 +1,12 @@
 {
   "name": "@upi/backend",
-  "version": "2.0.0",
+  "version": "2.0.1-rc.1",
   "private": true,
-  "description": "Headless Node surface for Unpackage: inspect/extract API and the unpackage CLI.",
+  "description": "Headless Node surface for UniPackage: inspect/extract API and the unipackage CLI.",
   "license": "MIT",
   "type": "module",
   "bin": {
-    "unpackage": "bin/unpackage.ts"
+    "unipackage": "bin/unipackage.ts"
   },
   "exports": {
     ".": {
@@ -15,9 +15,9 @@
     }
   },
   "dependencies": {
-    "@upi/core": "2.0.0"
+    "@upi/core": "2.0.1-rc.1"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.build.json"
+    "build": "tsc -p tsconfig.build.json && bun build bin/unipackage.ts --target=node --outfile=dist/unipackage.js"
   }
 }
