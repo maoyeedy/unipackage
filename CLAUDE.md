@@ -2,7 +2,7 @@
 
 Shared farm context: [../../CLAUDE.md](../../CLAUDE.md) -- stack contract, gate, upstreams, shared tooling -- and [../../scope.md](../../scope.md) -- member layout and the planning-doc skeleton. This file holds only repo-specific rules.
 
-UniPackage, a `.unitypackage` inspector: fully client-side web page (files never leave the browser), headless CLI (`unipackage`), pure parser core. MIT, public on GitHub as maoyeedy/unipackage, deployed from main to https://maoyeedy.github.io/unipackage/. The npm package `unipackage` is the CLI only, published from the repo root; the `@upi/*` packages stay private. Plans that 2.0.0 does not contain are in [../../docs/roadmap-2.1.md](../../docs/roadmap-2.1.md).
+UniPackage, a `.unitypackage` inspector: fully client-side web page (files never leave the browser), headless CLI (`unipackage`), pure parser core. MIT, public on GitHub as maoyeedy/unipackage, deployed from main to https://maoyeedy.github.io/unipackage/. The npm package `unipackage` is the CLI only, published from the repo root; the `@upi/*` packages stay private. Open work is in [../../docs/todo.md](../../docs/todo.md).
 
 ## Architecture
 
