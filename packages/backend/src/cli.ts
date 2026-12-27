@@ -16,13 +16,14 @@ const defaultIo: CliIo = {
   },
 };
 
-const USAGE = `unpackage CLI
+const USAGE = `unipackage CLI
 
 Usage:
-  unpackage inspect <file.unitypackage> [--json]
-  unpackage extract <file.unitypackage> [--out <dir>] [--no-meta]
+  unipackage inspect <file.unitypackage> [--json]
+  unipackage extract <file.unitypackage> [--out <dir>] [--no-meta]
               [--project-settings] [--overwrite]
-  unpackage help
+  unipackage help
+  unipackage --version
 
 Commands:
   inspect   Print the package contents as a tree with stats.
@@ -247,7 +248,11 @@ async function extractCommand(args: string[], io: CliIo): Promise<number> {
   return incomplete.some((paths) => paths.length > 0) ? 1 : 0;
 }
 
-export async function runCli(argv: string[], sink: CliIo = defaultIo): Promise<number> {
+export async function runCli(
+  argv: string[],
+  sink: CliIo = defaultIo,
+  version = "unknown",
+): Promise<number> {
   const command = argv[0];
   const io: CliIo = {
     stdout: (line) => {
@@ -266,6 +271,10 @@ export async function runCli(argv: string[], sink: CliIo = defaultIo): Promise<n
     }
     if (command === "help" || command === "--help" || command === "-h") {
       io.stdout(USAGE);
+      return 0;
+    }
+    if (command === "--version" || command === "-v") {
+      io.stdout(version);
       return 0;
     }
     if (command === undefined) {

@@ -1,10 +1,32 @@
 {
-  "name": "unpackage",
-  "private": true,
-  "version": "2.0.0",
+  "name": "unipackage",
+  "version": "2.0.1-rc.1",
   "description": "See what's inside a .unitypackage before you import it",
+  "keywords": [
+    "unity",
+    "unity3d",
+    "unitypackage",
+    "extract",
+    "inspect",
+    "cli"
+  ],
+  "homepage": "https://maoyeedy.github.io/unipackage/",
+  "bugs": {
+    "url": "https://github.com/maoyeedy/unipackage/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/maoyeedy/unipackage.git"
+  },
   "license": "MIT",
+  "author": "Maoyeedy",
   "type": "module",
+  "bin": {
+    "unipackage": "packages/backend/dist/unipackage.js"
+  },
+  "files": [
+    "packages/backend/dist/unipackage.js"
+  ],
   "packageManager": "bun@1.5.0",
   "engines": {
     "node": ">=24"
@@ -20,7 +42,8 @@
     "typecheck": "bun --cwd packages/core run build && bun --cwd packages/backend run build && bun check --no-script -i -p tsconfig.core.json && bun check --no-script -i --runExternalCode -p tsconfig.all.json && svelte-check --workspace packages/frontend --tsconfig ../../tsconfig.json --fail-on-warnings",
     "lint": "bun scripts/sync-kit.ts --check && bun lint --no-script --max-warnings=0 && bun fmt --no-script --check",
     "format": "bun fmt --no-script",
-    "cli": "bun packages/backend/bin/unpackage.ts"
+    "cli": "bun packages/backend/bin/unipackage.ts",
+    "prepublishOnly": "bun run check && bun run build"
   },
   "devDependencies": {
     "@types/bun": "1.5.0",

@@ -9,19 +9,19 @@
 
 ## Offline
 
-Each [release](https://github.com/maoyeedy/unpackage/releases) has the page as a ZIP. Unzip it and serve the folder with
+Each [release](https://github.com/maoyeedy/unipackage/releases) has the page as a ZIP. Unzip it and serve the folder with
 any web server; opening `index.html` from disk does not work.
 
 ## Command line
 
-It is not on npm. Build it from a checkout first, as in [DEVELOPMENT.md](DEVELOPMENT.md), then:
+With [Node.js](https://nodejs.org) 24 or later, or [Bun](https://bun.sh):
 
 ```sh
-bun run cli -- inspect path/to/package.unitypackage
-bun run cli -- extract path/to/package.unitypackage -o out/
+npx unipackage inspect path/to/package.unitypackage
+npx unipackage extract path/to/package.unitypackage -o out/
 ```
 
-`bun run cli -- help` lists the options.
+`npx unipackage help` lists the options.
 
 Exit codes:
 

@@ -28,5 +28,5 @@ jobs:
           TAG: ${{ github.event.release.tag_name }}
         run: |
           cp LICENSE packages/frontend/dist/
-          (cd packages/frontend/dist && zip -r "$GITHUB_WORKSPACE/unpackage-$TAG.zip" .)
-          gh release upload "$TAG" "unpackage-$TAG.zip" --clobber
+          (cd packages/frontend/dist && zip -r "$GITHUB_WORKSPACE/unipackage-$TAG.zip" .)
+          gh release upload "$TAG" "unipackage-$TAG.zip" --clobber

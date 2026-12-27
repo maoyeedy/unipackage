@@ -152,11 +152,11 @@
   /** What had the focus before the button that opens the failures dialog. */
   let beforeFailures: Element | null = null;
   let narrow = $state(window.matchMedia(NARROW).matches);
-  const INSPECTOR_OPEN = "unpackage:inspector-open";
+  const INSPECTOR_OPEN = "unipackage:inspector-open";
   let inspectorOpen = $state(inspectorStartsOpen(localStorage.getItem(INSPECTOR_OPEN)));
   /** The width the user asked for; the pane shows what the window has room for. */
   let askedWidth = $state(
-    Number(localStorage.getItem("unpackage:inspector-width")) || (window.matchMedia(NARROW).matches ? 320 : 440),
+    Number(localStorage.getItem("unipackage:inspector-width")) || (window.matchMedia(NARROW).matches ? 320 : 440),
   );
   // The window's width until the row is measured, so that the first paint already fits.
   let rowWidth = $state(document.documentElement.clientWidth);
@@ -986,7 +986,7 @@
 <div class="k-app">
   <header class="k-appbar">
     <Icon name="mark" />
-    <h1 class="k-title">Unpackage</h1>
+    <h1 class="k-title">UniPackage</h1>
     <span class="k-meta k-wide">{version}</span>
     <span class="k-sep" aria-hidden="true"></span>
     <button
@@ -1275,7 +1275,7 @@
         min={narrow ? 320 : 340}
         rest={320}
         initial={narrow ? 320 : 440}
-        storageKey="unpackage:inspector-width"
+        storageKey="unipackage:inspector-width"
       />
       <section class="k-pane u-inspector" aria-label="Inspector" style:width="{inspectorWidth}px">
         <div class="k-panebar">

@@ -25,7 +25,7 @@ const ASSET_META = `fileFormatVersion: 2\nguid: ${GUID_B}\nMonoImporter:\n  seri
 let workDir: string;
 
 beforeAll(async () => {
-  workDir = await mkdtemp(join(tmpdir(), "unpackage-extract-"));
+  workDir = await mkdtemp(join(tmpdir(), "unipackage-extract-"));
 });
 
 afterAll(async () => {

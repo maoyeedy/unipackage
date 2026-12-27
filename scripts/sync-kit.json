@@ -21,5 +21,5 @@
   "packages/frontend/src/kit/Tabs.svelte": "cae3335b025a6de44912972e5395627af5c98f1b29819d293bc4c534a128b0d7",
   "packages/frontend/src/kit/tabs.ts": "db8af175007d11824fac8bf15bfc1910731063101cff4996152cf4ca07fa39f6",
   "packages/frontend/src/kit/tokens.css": "13a574fec9c711da042a3d53fd3b7de9a299ec02b7b76de6b4ca019968dd3a40",
-  "scripts/sync-kit.ts": "857b05d3d91da0790b7cc1378eef2aa8bb0c1cfad56c3d69d5471e9289ecc80d"
+  "scripts/sync-kit.ts": "f5c4cc524a4cd31b7e223e83ab5956b6dd08d896222a0111a4f524bde541400e"
 }
