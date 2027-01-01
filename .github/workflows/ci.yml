@@ -2,6 +2,8 @@ name: CI
 
 on:
   pull_request:
+  # The release workflows run these checks before they publish.
+  workflow_call:
 
 jobs:
   verify:

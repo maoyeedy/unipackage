@@ -1,14 +1,26 @@
 name: Release
 
+# Only a published release uploads. Every other trigger is a dry run.
 on:
   release:
     types: [published]
+  pull_request:
+    paths:
+      - ".github/workflows/release.yml"
+      - ".github/workflows/ci.yml"
+  workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+    permissions:
+      contents: read
+
   page-zip:
+    needs: ci
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -25,8 +37,15 @@ jobs:
       - name: Attach the page as a ZIP
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.event.release.tag_name }}
+          TAG: ${{ github.event.release.tag_name || 'v0.0.0-dryrun' }}
+          PUBLISH: ${{ github.event_name == 'release' }}
         run: |
+          set -euo pipefail
           cp LICENSE packages/frontend/dist/
           (cd packages/frontend/dist && zip -r "$GITHUB_WORKSPACE/unipackage-$TAG.zip" .)
+          if [ "$PUBLISH" != "true" ]; then
+            gh release list --limit 1 >/dev/null
+            echo "ok: dry run, nothing uploaded"
+            exit 0
+          fi
           gh release upload "$TAG" "unipackage-$TAG.zip" --clobber
